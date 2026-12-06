@@ -16,7 +16,7 @@ st.sidebar.subheader("NABAJEET DUTTA")
 
 st.title("🔬 Advanced Plant Disease Detection System")
 st.markdown("### Powered by Deep Learning & Computer Vision")
-st.markdown(f"**Developed by**: NAVJEET DUTTA")
+st.markdown(f"**Developed by**: NABAJEET DUTTA")
 st.write("Upload an image of a plant leaf to analyze its health status, identify potential pathogens, and view recommended treatments.")
 
 # File uploader
