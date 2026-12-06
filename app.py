@@ -81,3 +81,4 @@ if uploaded_file is not None:
             st.markdown("#### 🌱 Long-Term Maintenance & Prevention Guide:")
             st.markdown(maintenance)
             st.markdown("---")
+            st.sidebar.markdown('founder NABAJEET DUTTA') 
