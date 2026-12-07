@@ -1,3 +1,4 @@
+
 import streamlit as st
 import time
 from PIL import Image
@@ -267,11 +268,11 @@ if not st.session_state.boot_complete:
 # -----------------------------------------------------------------------------
 api_key = st.secrets.get("GEMINI_API_KEY")
 
-# Glowing Header
+# Glowing Header with corrected name
 st.markdown("""
     <div class="cyber-header">
         <div class="cyber-title">Plant Health Diagnostics</div>
-        <div class="cyber-subtitle">Co-founder and Founder Shri Nabajit Dutta</div>
+        <div class="cyber-subtitle">Co-founder and Founder Nabajit Dutta</div>
     </div>
 """, unsafe_allow_html=True)
 
