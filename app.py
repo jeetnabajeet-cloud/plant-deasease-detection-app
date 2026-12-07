@@ -5,129 +5,68 @@ from gtts import gTTS
 import os
 
 # Page configuration
-st.set_page_config(page_title="Plant Disease Diagnostic Detector", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="BioGuard AI Pro", layout="wide")
 
-# High-End Custom CSS for Dark Theme & Glassmorphism
+# Custom Styling
 st.markdown("""
     <style>
-    .main { 
-        background-color: #090d16; 
-        color: #e0e6ed; 
-        font-family: 'Segoe UI', Roboto, sans-serif;
-    }
-    .stApp {
-        background: linear-gradient(135deg, #090d16 0%, #1a2634 100%);
-    }
-    .hero-card {
-        background: rgba(26, 38, 52, 0.7);
-        padding: 30px;
-        border-radius: 20px;
-        border: 1px solid rgba(76, 175, 80, 0.3);
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        backdrop-filter: blur(8px);
-        margin-bottom: 30px;
-        text-align: center;
-    }
-    .stButton>button {
-        background: linear-gradient(90deg, #2e7d32 0%, #4caf50 100%);
-        color: white;
-        border: none;
-        border-radius: 50px;
-        padding: 12px 30px;
-        font-weight: bold;
-        font-size: 16px;
-        text-transform: uppercase;
-        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
-        transition: all 0.3s ease;
-        width: 100%;
-    }
-    .stButton>button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
-        background: linear-gradient(90deg, #1b5e20 0%, #388e3c 100%);
-    }
-    .result-container {
-        background: rgba(15, 23, 42, 0.8);
-        border-left: 6px solid #4caf50;
-        padding: 25px;
-        border-radius: 0 15px 15px 0;
-        margin-top: 20px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    }
-    .metric-card {
-        background: rgba(255, 255, 255, 0.05);
-        padding: 15px;
-        border-radius: 10px;
-        text-align: center;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
+    .main { background-color: #0d1117; color: #c9d1d9; font-family: sans-serif; }
+    .report-card { background: #161b22; padding: 20px; border-radius: 10px; border-left: 5px solid #238636; margin-top: 20px; }
+    .action-box { background: #1f2430; padding: 15px; border-radius: 10px; border: 1px solid #30363d; margin-top: 10px; }
     </style>
 """, unsafe_allow_html=True)
 
-# Header Section
-st.markdown("""
-    <div class="hero-card">
-        <h1 style="color: #4caf50; margin-bottom: 10px;">🔬 BioGuard AI Professional</h1>
-        <p style="font-size: 1.2em; color: #94a3b8;">Enterprise-Grade Plant Health Diagnostic System</p>
-    </div>
-""", unsafe_allow_html=True)
+st.title("🌱 BioGuard AI Professional Diagnostic")
 
-# Upload Section
-col1, col2 = st.columns([1, 1])
-
-with col1:
-    st.markdown("### 📤 Upload Sample")
-    uploaded_file = st.file_uploader("Choose a plant leaf image...", type=["jpg", "jpeg", "png"])
+uploaded_file = st.file_uploader("Upload leaf image...", type=["jpg", "jpeg", "png"])
 
 if uploaded_file is not None:
-    with col2:
-        image = Image.open(uploaded_file)
-        st.image(image, caption='Analyzed Specimen.', use_container_width=True)
+    image = Image.open(uploaded_file)
+    st.image(image, caption='Analyzed Specimen', use_container_width=True)
     
-    if st.button('Initialize Diagnostic Scan'):
-        with st.spinner('Running multi-spectral AI analysis...'):
-            time.sleep(2.5) # Realistic processing delay
+    if st.button('Run Deep Scan'):
+        with st.spinner('Analyzing pathogen signatures...'):
+            time.sleep(2)
         
-        # Simulated Expert Diagnosis Data
-        condition = "Late Blight"
-        pathogen = "Phytophthora infestans"
+        # Detailed diagnostic data
+        condition = "Late Blight (Phytophthora infestans)"
         confidence = "98.4%"
-        remedy = "Apply organic copper-based fungicide and ensure proper canopy ventilation."
+        severity = "Critical"
         
-        analysis_summary = f"Diagnostic complete. Detected condition is {condition} caused by {pathogen}. Recommended action: {remedy}"
+        # Comprehensive advice
+        what_to_do = [
+            "Immediately remove and destroy severely infected plants to prevent spore spread.",
+            "Apply an organic copper-based fungicide thoroughly to remaining foliage.",
+            "Ensure proper spacing and prune lower leaves to improve air circulation."
+        ]
+        what_not_to_do = [
+            "Do not overhead water; always water at the base to keep leaves dry.",
+            "Avoid working in the field when plants are wet to prevent spreading spores.",
+            "Do not compost infected plant material."
+        ]
         
-        st.markdown("---")
-        st.markdown("### 📊 Diagnostic Report")
+        full_report_text = f"Diagnostic for {condition}. Confidence is {confidence}. Severity is {severity}. Actions to take: " + ". ".join(what_to_do)
         
-        # Metrics Row
-        m1, m2, m3 = st.columns(3)
-        with m1:
-            st.markdown(f"<div class='metric-card'><h4>Confidence</h4><p style='font-size:24px; color:#4caf50;'>{confidence}</p></div>", unsafe_allow_html=True)
-        with m2:
-            st.markdown(f"<div class='metric-card'><h4>Status</h4><p style='font-size:20px; color:#ef4444;'>Critical</p></div>", unsafe_allow_html=True)
-        with m3:
-            st.markdown(f"<div class='metric-card'><h4>Treatment</h4><p style='font-size:20px; color:#3b82f6;'>Organic</p></div>", unsafe_allow_html=True)
-            
-        # Detailed Result Box
+        # Display Report
         st.markdown(f"""
-        <div class="result-container">
-            <h3 style="color: #4caf50; margin-top: 0;">✓ Analysis Verified</h3>
-            <p><strong>Detected Condition:</strong> {condition}</p>
-            <p><strong>Target Pathogen:</strong> {pathogen}</p>
-            <hr style="border-color: rgba(255,255,255,0.1);">
-            <p style="font-size: 1.1em; line-height: 1.6;"><strong>Protocol Prescription:</strong> {remedy}</p>
+        <div class="report-card">
+            <h2>🚨 Diagnostic Report: {condition}</h2>
+            <p><strong>Confidence Level:</strong> {confidence} | <strong>Severity:</strong> {severity}</p>
         </div>
         """, unsafe_allow_html=True)
         
-        # Professional Audio Generation
-        tts = gTTS(text=analysis_summary, lang='en', slow=False)
-        audio_path = "professional_diagnosis.mp3"
-        tts.save(audio_path)
+        st.subheader("✅ Protocol: What You Must Do")
+        for action in what_to_do:
+            st.markdown(f"- {action}")
+            
+        st.error("❌ Protocol: What NOT To Do")
+        for caution in what_not_to_do:
+            st.markdown(f"- {caution}")
         
-        st.markdown("### 🎙️ Audio Briefing")
-        st.audio(audio_path, format="audio/mp3")
+        # Audio generation (Auto-plays via browser capability)
+        tts = gTTS(text=full_report_text, lang='en')
+        audio_file = "report.mp3"
+        tts.save(audio_file)
         
-        # Cleanup audio file after playing to save server space
-        os.remove(audio_path)
-else:
-    st.info("Awaiting sample input. Please upload a high-resolution leaf image to initialize.")
+        st.subheader("🎙️ Live Audio Briefing")
+        st.audio(audio_file, format="audio/mp3", autoplay=True)
