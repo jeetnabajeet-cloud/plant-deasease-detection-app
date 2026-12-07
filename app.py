@@ -18,7 +18,7 @@ if uploaded_file is not None and api_key:
         with st.spinner("Analyzing with Gemini..."):
             try:
                 genai.configure(api_key=api_key)
-                model = genai.GenerativeModel('gemini-1.5-flash')
+                model = genai.GenerativeModel('gemini-2.5-flash')
                 response = model.generate_content(["Analyze this plant leaf for diseases and suggest care.", image])
                 st.subheader("Diagnosis Results")
                 st.write(response.text)
