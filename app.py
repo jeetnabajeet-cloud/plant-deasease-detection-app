@@ -66,7 +66,7 @@ if not st.session_state.loaded:
         </div>
     """, unsafe_allow_html=True)
     
-    time.sleep(3.5) # Simulating smooth app initialization
+    time.sleep(3.5)
     st.session_state.loaded = True
     st.rerun()
 
@@ -143,7 +143,7 @@ else:
         </div>
     """, unsafe_allow_html=True)
 
-    # Unified Single-Page Interface Layout (Scanner + AI Assistant combined)
+    # Unified Single-Page Interface Layout
     col_left, col_right = st.columns([1, 1], gap="large")
 
     with col_left:
@@ -172,36 +172,33 @@ else:
         st.markdown("""
             <div class="content-card">
                 <h3 style="color: #34d399; margin-top: 0;">🤖 Enterprise AI Agricultural Assistant</h3>
-                <p style="color: #94a3b8; font-size: 0.95em;">Interact with our built-in agronomist assistant for instant expert consultations.</p>
+                <p style="color: #94a3b8; font-size: 0.95em;">Ask any questions regarding crop health, soil management, or treatment protocols.</p>
             </div>
         """, unsafe_allow_html=True)
         
-        # Chat Interface Container inside the unified view
+        # Clean Chat Interface Container without clutter
         if "messages" not in st.session_state:
-            st.session_state.messages = [
-                {"role": "assistant", "content": "Hello! I am your integrated AI Crop Assistant, architected under the vision of Founder & Co-Founder **Nabajeet Dutta**. How can I help you optimize your crop yields today?"}
-            ]
+            st.session_state.messages = []
 
-        # Chat container window
         chat_container = st.container(height=320)
         with chat_container:
             for message in st.session_state.messages:
                 with st.chat_message(message["role"]):
                     st.markdown(message["content"])
 
-        if user_query := st.chat_input("Ask anything about crop care or disease prevention..."):
+        if user_query := st.chat_input("Type your agricultural question here..."):
             st.session_state.messages.append({"role": "user", "content": user_query})
             with chat_container:
                 with st.chat_message("user"):
                     st.markdown(user_query)
 
                 with st.chat_message("assistant"):
-                    response = f"As your senior AI agricultural advisor (platform co-founded by **Nabajeet Dutta**), I recommend combining proper chemical or organic treatments with rigorous canopy airflow management to secure long-term crop resilience."
+                    response = f"As your AI agricultural advisor, I am ready to assist you. Please provide details about your crop symptoms or soil conditions for a tailored recommendation."
                     st.markdown(response)
             st.session_state.messages.append({"role": "assistant", "content": response})
             st.rerun()
 
-    # Full-Width Expanded Diagnostic Output Report (Appears after scanning)
+    # Full-Width Expanded Diagnostic Output Report
     if st.session_state.get('scanned', False):
         st.markdown("---")
         st.markdown("""
