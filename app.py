@@ -1,16 +1,16 @@
-import streamlit as st
+ import streamlit as st
 import time
 from PIL import Image
 from google import genai
 
 # -----------------------------------------------------------------------------
-# 1. PAGE CONFIGURATION
+# 1. PAGE CONFIGURATION (Collapsed Sidebar for Menu Toggle)
 # -----------------------------------------------------------------------------
 st.set_page_config(
     page_title="Plant Health Diagnostics // NEURAL HUD",
     page_icon="🧬",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # -----------------------------------------------------------------------------
@@ -84,7 +84,6 @@ st.markdown("""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
 
-    /* Global Background & Grid */
     .stApp {
         background-color: #030712;
         background-image: 
@@ -97,7 +96,6 @@ st.markdown("""
         font-family: 'Rajdhani', sans-serif;
     }
 
-    /* Hide Default Streamlit Elements */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
@@ -193,7 +191,6 @@ st.markdown("""
         justify-content: space-between;
     }
 
-    /* Animated Status Indicator */
     .status-badge {
         display: inline-flex;
         align-items: center;
@@ -222,7 +219,6 @@ st.markdown("""
         100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
     }
 
-    /* Telemetry Grid */
     .telemetry-box {
         background: rgba(4, 9, 18, 0.7);
         border-left: 3px solid #00f3ff;
@@ -242,7 +238,6 @@ st.markdown("""
         color: #f8fafc;
     }
 
-    /* Cyberpunk Action Button */
     .stButton > button {
         width: 100%;
         background: linear-gradient(90deg, rgba(0, 243, 255, 0.15), rgba(0, 255, 136, 0.15));
@@ -266,7 +261,6 @@ st.markdown("""
         transform: translateY(-2px);
     }
 
-    /* Diagnostic Report Box */
     .report-container {
         background: rgba(4, 10, 20, 0.85);
         border: 1px solid #00ff88;
@@ -280,7 +274,6 @@ st.markdown("""
         box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.08);
     }
 
-    /* File Uploader Customization */
     [data-testid="stFileUploader"] {
         background: rgba(4, 9, 18, 0.6);
         border: 1px dashed rgba(0, 243, 255, 0.5);
@@ -291,7 +284,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# 4. LANGUAGE SELECTION
+# 4. COLLAPSIBLE SIDEBAR FOR LANGUAGE SELECTION
 # -----------------------------------------------------------------------------
 with st.sidebar:
     st.markdown("### 🌐 SYSTEM LANGUAGE")
@@ -334,7 +327,6 @@ if not st.session_state.boot_complete:
 # -----------------------------------------------------------------------------
 api_key = st.secrets.get("GEMINI_API_KEY")
 
-# Glowing Header
 st.markdown(f"""
     <div class="cyber-header">
         <div class="cyber-title">{t["title"]}</div>
@@ -342,10 +334,8 @@ st.markdown(f"""
     </div>
 """, unsafe_allow_html=True)
 
-# Two-Column Architecture
 col_left, col_right = st.columns([1.1, 1.9], gap="large")
 
-# --- LEFT COLUMN: SENSOR INGESTION & SYSTEM TELEMETRY ---
 with col_left:
     st.markdown(f"""
         <div class="glass-panel">
@@ -362,7 +352,6 @@ with col_left:
     )
     st.markdown("</div>", unsafe_allow_html=True)
 
-    # Telemetry & Core Status Card
     st.markdown(f"""
         <div class="glass-panel">
             <div class="panel-header">
@@ -384,7 +373,6 @@ with col_left:
         </div>
     """, unsafe_allow_html=True)
 
-# --- RIGHT COLUMN: BIO-SCANNER & DIAGNOSTIC OUTPUT ---
 with col_right:
     st.markdown(f"""
         <div class="glass-panel">
@@ -397,7 +385,6 @@ with col_right:
     if uploaded_file is not None:
         image = Image.open(uploaded_file)
         
-        # Display Image inside framed container
         img_col1, img_col2, img_col3 = st.columns([1, 3, 1])
         with img_col2:
             st.image(image, caption="TARGET SPECIMEN LOCKED", use_container_width=True)
@@ -411,8 +398,10 @@ with col_right:
                 with st.spinner(t["scanning_spinner"]):
                     try:
                         client = genai.Client(api_key=api_key)
+                        # Prompt updated to strictly request the report in Assamese
                         prompt = (
-                            "Act as an advanced agricultural pathology AI. Analyze this plant leaf image and output a structured technical report covering: "
+                            "Act as an advanced agricultural pathology AI. Analyze this plant leaf image and output a structured technical report "
+                            "WRITTEN ENTIRELY IN ASSAMESE covering: "
                             "1. **Specimen Health Status** (Healthy / Infected / Stressed), "
                             "2. **Detected Symptoms & Cellular Anomalies**, "
                             "3. **Identified Pathogen or Deficiency**, and "
