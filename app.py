@@ -3,7 +3,7 @@ import time
 from PIL import Image
 from google import genai
 
-# Page Configuration
+# Page Configuration with forced expanded sidebar
 st.set_page_config(
     page_title="Plant Health Diagnostics // NEURAL HUD",
     page_icon="🧬",
@@ -159,7 +159,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# Language Selection Sidebar (Always Expanded)
+# Language Selection Sidebar (Explicitly rendered)
 with st.sidebar:
     st.markdown("### 🌐 SYSTEM LANGUAGE")
     selected_lang = st.radio("Select Interface Language:", list(TEXTS.keys()), index=0)
@@ -260,7 +260,6 @@ with col_right:
                 with st.spinner(t["scanning_spinner"]):
                     try:
                         client = genai.Client(api_key=api_key)
-                        # Prompt forces the output language to match the selected language
                         prompt = f"""
                         Act as an advanced agricultural pathology AI. Analyze this plant leaf image and output a structured technical report 
                         WRITTEN ENTIRELY IN {selected_lang.upper()} covering:
