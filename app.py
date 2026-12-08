@@ -1,16 +1,15 @@
-import streamlit as st
 import time
-from PIL import Image
+from PIL Image
 from google import genai
 
 # -----------------------------------------------------------------------------
-# 1. PAGE CONFIGURATION (Sidebar Collapsed for Menu Toggle)
+# 1. PAGE CONFIGURATION
 # -----------------------------------------------------------------------------
 st.set_page_config(
     page_title="Plant Health Diagnostics // NEURAL HUD",
     page_icon="🧬",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="expanded"
 )
 
 # -----------------------------------------------------------------------------
@@ -49,7 +48,7 @@ TEXTS = {
     "Assamese": {
         "title": "উদ্ভিদ স্বাস্থ্য নিদান",
         "subtitle": "সহ-প্ৰতিষ্ঠাপক আৰু প্ৰতিষ্ঠাপক নৱজিৎ দত্ত",
-        "sensor_description": "📡 ছেনৰ ইনজেচন",
+        "sensor_title": "📡 ছেনৰ ইনজেচন",
         "uploader_label": "নমুনা আপলোড কৰক [JPG / PNG]",
         "uploader_help": "ৰোগ নিৰ্ণয়ৰ বাবে উচ্চ ৰিজ'লিউচনৰ পাতৰ স্কেন প্ৰদান কৰক।",
         "telemetry_title": "⚙️ মূল টেলিমেৰী",
@@ -68,7 +67,7 @@ TEXTS = {
         "no_key_error": "গুৰুতৰ ত্ৰুটি: জিমিণি এ পি আই ক্ৰী পোৱা নগ'ল।",
         "boot_title": "চিষ্টেম বুট // বায়ো-স্কেন অ’ এছ ৪.২",
         "boot_steps": [
-            ("কোৱান্টাৰ বৰানিকাল কাৰ্নেল আৰম্ভ করা হৈছে...", 15),
+            ("কোৱান্টাৰ বৰানিকাল কাৰ্নেল আৰম্ভ কৰা হৈছে...", 15),
             ("জিমিণি ৩.৫ ভিজন নিউৰেল ওজন মাউণ্ট কৰা হৈছে...", 40),
             ("ক্লৰোফিল স্পেকট্ৰেল বিশ্লেষক কেलिब्रेट কৰা হৈছে...", 68),
             ("সুৰক্ষিত টেলিমেৰী সংযোগ স্থাপন কৰা হৈছে...", 90),
@@ -84,6 +83,7 @@ st.markdown("""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
 
+    /* Global Background & Grid */
     .stApp {
         background-color: #030712;
         background-image: 
@@ -96,8 +96,10 @@ st.markdown("""
         font-family: 'Rajdhani', sans-serif;
     }
 
+    /* Hide Default Streamlit Elements */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
+    header {visibility: hidden;}
 
     /* Boot Terminal Styling */
     .boot-terminal {
@@ -190,6 +192,7 @@ st.markdown("""
         justify-content: space-between;
     }
 
+    /* Animated Status Indicator */
     .status-badge {
         display: inline-flex;
         align-items: center;
@@ -218,6 +221,7 @@ st.markdown("""
         100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
     }
 
+    /* Telemetry Grid */
     .telemetry-box {
         background: rgba(4, 9, 18, 0.7);
         border-left: 3px solid #00f3ff;
@@ -237,6 +241,7 @@ st.markdown("""
         color: #f8fafc;
     }
 
+    /* Cyberpunk Action Button */
     .stButton > button {
         width: 100%;
         background: linear-gradient(90deg, rgba(0, 243, 255, 0.15), rgba(0, 255, 136, 0.15));
@@ -260,6 +265,7 @@ st.markdown("""
         transform: translateY(-2px);
     }
 
+    /* Diagnostic Report Box */
     .report-container {
         background: rgba(4, 10, 20, 0.85);
         border: 1px solid #00ff88;
@@ -273,6 +279,7 @@ st.markdown("""
         box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.08);
     }
 
+    /* File Uploader Customization */
     [data-testid="stFileUploader"] {
         background: rgba(4, 9, 18, 0.6);
         border: 1px dashed rgba(0, 243, 255, 0.5);
@@ -283,7 +290,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# 4. COLLAPSIBLE SIDEBAR FOR LANGUAGE SELECTION
+# 4. LANGUAGE SELECTION
 # -----------------------------------------------------------------------------
 with st.sidebar:
     st.markdown("### 🌐 SYSTEM LANGUAGE")
@@ -326,6 +333,7 @@ if not st.session_state.boot_complete:
 # -----------------------------------------------------------------------------
 api_key = st.secrets.get("GEMINI_API_KEY")
 
+# Glowing Header
 st.markdown(f"""
     <div class="cyber-header">
         <div class="cyber-title">{t["title"]}</div>
@@ -333,8 +341,10 @@ st.markdown(f"""
     </div>
 """, unsafe_allow_html=True)
 
+# Two-Column Architecture
 col_left, col_right = st.columns([1.1, 1.9], gap="large")
 
+# --- LEFT COLUMN: SENSOR INGESTION & SYSTEM TELEMETRY ---
 with col_left:
     st.markdown(f"""
         <div class="glass-panel">
@@ -351,6 +361,7 @@ with col_left:
     )
     st.markdown("</div>", unsafe_allow_html=True)
 
+    # Telemetry & Core Status Card
     st.markdown(f"""
         <div class="glass-panel">
             <div class="panel-header">
@@ -372,6 +383,7 @@ with col_left:
         </div>
     """, unsafe_allow_html=True)
 
+# --- RIGHT COLUMN: BIO-SCANNER & DIAGNOSTIC OUTPUT ---
 with col_right:
     st.markdown(f"""
         <div class="glass-panel">
@@ -384,6 +396,7 @@ with col_right:
     if uploaded_file is not None:
         image = Image.open(uploaded_file)
         
+        # Display Image inside framed container
         img_col1, img_col2, img_col3 = st.columns([1, 3, 1])
         with img_col2:
             st.image(image, caption="TARGET SPECIMEN LOCKED", use_container_width=True)
