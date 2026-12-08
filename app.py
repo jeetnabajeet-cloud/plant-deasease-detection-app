@@ -1,4 +1,3 @@
-
 import streamlit as st
 import time
 from PIL import Image
@@ -261,7 +260,6 @@ with col_right:
                 with st.spinner(t["scanning_spinner"]):
                     try:
                         client = genai.Client(api_key=api_key)
-                        # Explicit instruction to output the diagnostic report in Assamese
                         prompt = f"""
                         Act as an advanced agricultural pathology AI. Analyze this plant leaf image and output a structured technical report.
                         CRITICAL INSTRUCTION: Generate the entire diagnostic breakdown strictly in Assamese, regardless of the interface language.
