@@ -3,15 +3,19 @@ import time
 from PIL import Image
 from google import genai
 
-# Page Configuration with forced expanded sidebar
+# -----------------------------------------------------------------------------
+# 1. PAGE CONFIGURATION (Collapsed Sidebar for Menu Toggle)
+# -----------------------------------------------------------------------------
 st.set_page_config(
     page_title="Plant Health Diagnostics // NEURAL HUD",
     page_icon="🧬",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
-# Localization Dictionary
+# -----------------------------------------------------------------------------
+# 2. LOCALIZATION DICTIONARY
+# -----------------------------------------------------------------------------
 TEXTS = {
     "English": {
         "title": "PLANT HEALTH DIAGNOSTICS",
@@ -73,7 +77,9 @@ TEXTS = {
     }
 }
 
-# Cyberpunk Styling
+# -----------------------------------------------------------------------------
+# 3. CYBERPUNK / SCI-FI CSS INJECTION
+# -----------------------------------------------------------------------------
 st.markdown("""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
@@ -94,6 +100,7 @@ st.markdown("""
     footer {visibility: hidden;}
     header {visibility: hidden;}
 
+    /* Boot Terminal Styling */
     .boot-terminal {
         background: rgba(6, 12, 24, 0.85);
         border: 1px solid #00f3ff;
@@ -105,9 +112,24 @@ st.markdown("""
         margin: 10vh auto;
         backdrop-filter: blur(12px);
     }
-    .terminal-line { color: #00ff88; font-size: 0.95rem; margin-bottom: 0.5rem; text-shadow: 0 0 8px rgba(0, 255, 136, 0.5); }
-    .terminal-header { color: #00f3ff; font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 700; border-bottom: 1px solid rgba(0, 243, 255, 0.3); padding-bottom: 0.75rem; margin-bottom: 1.25rem; letter-spacing: 2px; }
+    .terminal-line {
+        color: #00ff88;
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+    }
+    .terminal-header {
+        color: #00f3ff;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+        padding-bottom: 0.75rem;
+        margin-bottom: 1.25rem;
+        letter-spacing: 2px;
+    }
 
+    /* Glowing Cyber Header */
     .cyber-header {
         background: linear-gradient(135deg, rgba(10, 20, 40, 0.8) 0%, rgba(5, 10, 20, 0.9) 100%);
         border: 1px solid rgba(0, 243, 255, 0.4);
@@ -119,61 +141,169 @@ st.markdown("""
         margin-bottom: 2rem;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 243, 255, 0.15);
         backdrop-filter: blur(16px);
+        position: relative;
+        overflow: hidden;
     }
     .cyber-title {
-        font-family: 'Orbitron', sans-serif; font-size: 2.8rem; font-weight: 900;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.8rem;
+        font-weight: 900;
         background: linear-gradient(90deg, #00f3ff, #ffffff, #00ff88);
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        text-transform: uppercase; letter-spacing: 3px; margin: 0;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin: 0;
+        filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.4));
     }
-    .cyber-subtitle { font-family: 'Rajdhani', sans-serif; font-size: 1.25rem; font-weight: 700; color: #00ff88; letter-spacing: 4px; text-transform: uppercase; margin-top: 0.5rem; }
+    .cyber-subtitle {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #00ff88;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-top: 0.5rem;
+        text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+    }
 
+    /* Glassmorphism Cards */
     .glass-panel {
-        background: rgba(13, 22, 38, 0.65); border: 1px solid rgba(0, 243, 255, 0.25);
-        border-radius: 16px; padding: 1.5rem; backdrop-filter: blur(14px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6); margin-bottom: 1.5rem;
+        background: rgba(13, 22, 38, 0.65);
+        border: 1px solid rgba(0, 243, 255, 0.25);
+        border-radius: 16px;
+        padding: 1.5rem;
+        backdrop-filter: blur(14px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        margin-bottom: 1.5rem;
     }
-    .panel-header { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 700; color: #00f3ff; letter-spacing: 1.5px; border-bottom: 1px solid rgba(0, 243, 255, 0.2); padding-bottom: 0.6rem; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; }
+    .panel-header {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #00f3ff;
+        letter-spacing: 1.5px;
+        border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+        padding-bottom: 0.6rem;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
 
-    .status-badge { display: inline-flex; align-items: center; background: rgba(0, 255, 136, 0.1); border: 1px solid #00ff88; color: #00ff88; padding: 0.25rem 0.75rem; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; }
-    .pulse-dot { width: 8px; height: 8px; background-color: #00ff88; border-radius: 50%; margin-right: 8px; box-shadow: 0 0 8px #00ff88; animation: pulse 1.5s infinite; }
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(0, 255, 136, 0.1);
+        border: 1px solid #00ff88;
+        color: #00ff88;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+    .pulse-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #00ff88;
+        border-radius: 50%;
+        margin-right: 8px;
+        box-shadow: 0 0 8px #00ff88;
+        animation: pulse 1.5s infinite;
+    }
     @keyframes pulse {
         0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
         70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(0, 255, 136, 0); }
         100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
     }
 
-    .telemetry-box { background: rgba(4, 9, 18, 0.7); border-left: 3px solid #00f3ff; padding: 0.85rem 1rem; border-radius: 6px; margin-bottom: 0.75rem; font-family: 'JetBrains Mono', monospace; }
-    .telemetry-label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; }
-    .telemetry-value { font-size: 1.25rem; font-weight: 700; color: #f8fafc; }
+    .telemetry-box {
+        background: rgba(4, 9, 18, 0.7);
+        border-left: 3px solid #00f3ff;
+        padding: 0.85rem 1rem;
+        border-radius: 6px;
+        margin-bottom: 0.75rem;
+        font-family: 'JetBrains Mono', monospace;
+    }
+    .telemetry-label {
+        font-size: 0.75rem;
+        color: #94a3b8;
+        text-transform: uppercase;
+    }
+    .telemetry-value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #f8fafc;
+    }
 
     .stButton > button {
-        width: 100%; background: linear-gradient(90deg, rgba(0, 243, 255, 0.15), rgba(0, 255, 136, 0.15));
-        border: 1px solid #00f3ff; color: #00f3ff; font-family: 'Orbitron', sans-serif; font-weight: 700;
-        font-size: 1.05rem; letter-spacing: 2px; padding: 0.85rem 1.5rem; border-radius: 8px; text-transform: uppercase;
+        width: 100%;
+        background: linear-gradient(90deg, rgba(0, 243, 255, 0.15), rgba(0, 255, 136, 0.15));
+        border: 1px solid #00f3ff;
+        color: #00f3ff;
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: 2px;
+        padding: 0.85rem 1.5rem;
+        border-radius: 8px;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
     }
-    .stButton > button:hover { background: linear-gradient(90deg, #00f3ff, #00ff88); color: #030712; border-color: #ffffff; }
+    .stButton > button:hover {
+        background: linear-gradient(90deg, #00f3ff, #00ff88);
+        color: #030712;
+        border-color: #ffffff;
+        box-shadow: 0 0 25px rgba(0, 243, 255, 0.6);
+        transform: translateY(-2px);
+    }
 
-    .report-container { background: rgba(4, 10, 20, 0.85); border: 1px solid #00ff88; border-left: 4px solid #00ff88; border-radius: 10px; padding: 1.5rem; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; color: #e2e8f0; }
+    .report-container {
+        background: rgba(4, 10, 20, 0.85);
+        border: 1px solid #00ff88;
+        border-left: 4px solid #00ff88;
+        border-radius: 10px;
+        padding: 1.5rem;
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #e2e8f0;
+        box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.08);
+    }
 
-    [data-testid="stFileUploader"] { background: rgba(4, 9, 18, 0.6); border: 1px dashed rgba(0, 243, 255, 0.5); border-radius: 10px; padding: 1rem; }
+    [data-testid="stFileUploader"] {
+        background: rgba(4, 9, 18, 0.6);
+        border: 1px dashed rgba(0, 243, 255, 0.5);
+        border-radius: 10px;
+        padding: 1rem;
+    }
     </style>
 """, unsafe_allow_html=True)
 
-# Language Selection Sidebar (Explicitly rendered)
+# -----------------------------------------------------------------------------
+# 4. COLLAPSIBLE SIDEBAR FOR LANGUAGE SELECTION
+# -----------------------------------------------------------------------------
 with st.sidebar:
     st.markdown("### 🌐 SYSTEM LANGUAGE")
     selected_lang = st.radio("Select Interface Language:", list(TEXTS.keys()), index=0)
 
 t = TEXTS[selected_lang]
 
-# Boot Sequence
+# -----------------------------------------------------------------------------
+# 5. INTERACTIVE MULTI-STEP LOADING SEQUENCE
+# -----------------------------------------------------------------------------
 if "boot_complete" not in st.session_state:
     st.session_state.boot_complete = False
 
 if not st.session_state.boot_complete:
     boot_placeholder = st.empty()
+    boot_steps = t["boot_steps"]
+    
     log_history = ""
-    for log_msg, progress_val in t["boot_steps"]:
+    for log_msg, progress_val in boot_steps:
         log_history += f"<div class='terminal-line'>&gt; {log_msg}</div>"
         with boot_placeholder.container():
             st.markdown(f"""
@@ -181,17 +311,20 @@ if not st.session_state.boot_complete:
                     <div class="terminal-header">{t["boot_title"]}</div>
                     {log_history}
                     <div style="margin-top: 1.5rem; background: #0f172a; border-radius: 4px; height: 8px; overflow: hidden; border: 1px solid #00f3ff;">
-                        <div style="width: {progress_val}%; height: 100%; background: linear-gradient(90deg, #00f3ff, #00ff88);"></div>
+                        <div style="width: {progress_val}%; height: 100%; background: linear-gradient(90deg, #00f3ff, #00ff88); box-shadow: 0 0 10px #00f3ff;"></div>
                     </div>
                     <div style="text-align: right; color: #00f3ff; font-size: 0.8rem; margin-top: 0.4rem;">LOADING: {progress_val}%</div>
                 </div>
             """, unsafe_allow_html=True)
-        time.sleep(0.3)
+        time.sleep(0.45)
+        
     st.session_state.boot_complete = True
     boot_placeholder.empty()
     st.rerun()
 
-# Main HUD Interface
+# -----------------------------------------------------------------------------
+# 6. MAIN CYBERPUNK HUD INTERFACE
+# -----------------------------------------------------------------------------
 api_key = st.secrets.get("GEMINI_API_KEY")
 
 st.markdown(f"""
@@ -212,7 +345,11 @@ with col_left:
             </div>
     """, unsafe_allow_html=True)
     
-    uploaded_file = st.file_uploader(t["uploader_label"], type=["jpg", "jpeg", "png"], help=t["uploader_help"])
+    uploaded_file = st.file_uploader(
+        t["uploader_label"],
+        type=["jpg", "jpeg", "png"],
+        help=t["uploader_help"]
+    )
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(f"""
@@ -247,6 +384,7 @@ with col_right:
 
     if uploaded_file is not None:
         image = Image.open(uploaded_file)
+        
         img_col1, img_col2, img_col3 = st.columns([1, 3, 1])
         with img_col2:
             st.image(image, caption="TARGET SPECIMEN LOCKED", use_container_width=True)
@@ -260,14 +398,15 @@ with col_right:
                 with st.spinner(t["scanning_spinner"]):
                     try:
                         client = genai.Client(api_key=api_key)
-                        prompt = f"""
-                        Act as an advanced agricultural pathology AI. Analyze this plant leaf image and output a structured technical report 
-                        WRITTEN ENTIRELY IN {selected_lang.upper()} covering:
-                        1. Specimen Health Status,
-                        2. Detected Symptoms & Cellular Anomalies,
-                        3. Identified Pathogen or Deficiency, and
-                        4. Targeted Remediation Protocol.
-                        """
+                        # Prompt updated to strictly request the report in Assamese
+                        prompt = (
+                            "Act as an advanced agricultural pathology AI. Analyze this plant leaf image and output a structured technical report "
+                            "WRITTEN ENTIRELY IN ASSAMESE covering: "
+                            "1. **Specimen Health Status** (Healthy / Infected / Stressed), "
+                            "2. **Detected Symptoms & Cellular Anomalies**, "
+                            "3. **Identified Pathogen or Deficiency**, and "
+                            "4. **Targeted Remediation Protocol** (Organic & Chemical countermeasures)."
+                        )
                         response = client.models.generate_content(
                             model="gemini-3.5-flash-lite",
                             contents=[prompt, image]
